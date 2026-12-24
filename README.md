@@ -1,121 +1,186 @@
-# Peculiar Site
+# Cybytez Website & Management Suite
 
-**School operations and academic management platform — public engineering showcase**
+**Unified Official School Website, Online Admissions, Computer-Based Testing (CBT), Result & Report-Card Automation, and Financial Oversight Platform**
 
-Peculiar Site is a server-rendered PHP/MySQL platform for running a secondary school (JSS 1 – SS 3): academic structure, teaching assignments, attendance, results and report cards, finance, bookstore, computer-based tests, admissions, and staff/student/parent portals.
+[![Provider: Cybytez](https://img.shields.io/badge/Built_by-Cybytez-6d28d9?style=flat-square)](https://cybytez.app)
+[![Portfolio](https://img.shields.io/badge/Portfolio-portfolio.cybytez.app-2e1065?style=flat-square)](https://portfolio.cybytez.app)
+[![Responsive](https://img.shields.io/badge/UX-Desktop_%2B_390px_Mobile-0f766e?style=flat-square)](#1-official-school-website-mobile-ux--online-admissions)
+[![Source Policy](https://img.shields.io/badge/Repository-Public_Product_Showcase-475569?style=flat-square)](#privacy--intellectual-property-notice)
 
-> **Source availability.** The production application is private because it holds a real institution's operating logic. This repository is a public case study of that system: architecture, design decisions, security reasoning, testing evidence and project history. It contains documentation, diagrams and synthetic screenshots only — no production source, schema, configuration, or data.
+**Cybytez Website & Management Suite** is a production-grade web and school operations platform engineered for modern primary and secondary institutions (JSS 1 – SS 3 and adaptable across K–12 / colleges). It replaces disconnected spreadsheets, paper-heavy objective exams, manual report-card compilation, and developer-dependent static websites with one fast, mobile-first institutional platform.
 
-Everything here is derived from the private repository (code, design documents, tests, deployment configuration, and commit history). Claims are labelled by evidence level; see [Status vocabulary](#status-vocabulary).
+> **Public Showcase & Proposal Repository:** Because the underlying platform powers live institutional operations, application source code and private configuration remain confidential. This repository serves as a **client-ready product showcase and high-level architectural overview** featuring real 2x Retina interface captures from a controlled local showcase environment—with **zero** private source code, credentials, or sensitive personal contact records.
 
 ---
 
-## At a glance
+## Institutional Challenges Solved
 
-| | |
-|---|---|
-| **What it is** | A school operations platform with separate public, staff, portal and examination surfaces |
-| **Problem** | Replace spreadsheets and paper for academic records, results, fees and admissions, with real accountability |
-| **My role** | Architecture, data model, authorization, result pipeline, deployment tooling and tests (see [project evolution](docs/project-evolution.md#working-method) for how assisted development is disclosed) |
-| **Stack** | Native PHP 8, MySQL 8, Nginx + PHP-FPM, Dompdf, OpenSpout, GitHub Actions, Ubuntu on a single cloud VM |
-| **History** | 810 commits on 35 active days (27 Jul – 28 Sep 2026), 131 merge commits |
-| **Size** | ~106 PHP modules in `includes/`, 88 forward-only migrations, 235 test programs run by the harness |
-| **Interesting because** | Historical academic context, scoped authorization, a single result calculation path feeding every view and export, maker-checker workflows, append-only financial and audit records, controlled production deploys |
+| School Pain Point | Business Outcome with Cybytez |
+| --- | --- |
+| **Outdated Website & Lost Admissions Enquiries** | Fast, custom-branded, mobile-first official school website with a multi-step online admissions portal and a built-in staff publishing CMS (no developer required for news or event updates). |
+| **High Paper Exam Printing Costs & Exam Leakage** | Dedicated CBT & Exam-Hall Studio with 900+ question subject banks, anti-cheating randomized question draws per student, live invigilation controls, offline autosave, and instant objective grading. |
+| **Manual Grading Errors & Late End-of-Term Results** | Single deterministic score engine across Continuous Assessments (CA) and Exams, maker-checker Principal/Admin approval queues, immutable historical report-card snapshots, and 1-click Class ZIP PDF downloads. |
+| **Fee Collection Leakage & Slow Reconciliation** | Structured term billing, per-student fee ledgers, deterministic oldest-first arrears allocation, database-immutable payment receipts, targeted student Result Holds, and Proprietor remittance sign-offs. |
+| **Unclear Teaching Scope & Role Overlap** | Department- and subclass-aware Subject-Teacher and Class Leadership mapping that automatically scopes teacher score sheets, homework, attendance, and CBT question banks. |
+| **Poor Mobile Experience for Busy Owners & Parents** | Dedicated thumb-friendly `390px` mobile layouts for Proprietors, Principals, Teachers, Parents, and Students alongside full desktop operational tables. |
 
-## Architecture 
+---
 
-![System architecture: browsers, Nginx, isolated PHP-FPM pools, PHP modules, MySQL](diagrams/system-architecture.svg)
+## Flexible Deployment Modes
 
-One codebase is served through host-based routing to separate PHP-FPM pools (public/portal, staff, and two examination surfaces) so a student or parent request never runs with staff database credentials. MySQL holds separated logical schemas for the staff domain and the portal domain. Details: [docs/architecture.md](docs/architecture.md).
+Cybytez adapts cleanly to where your institution is today:
 
-## Engineering highlights
+1. **Mode A — Standalone All-in-One Institutional Suite:** Deploy the complete platform—Official Website, Online Admissions, Staff/Student/Parent Portals, CBT Exam Hall, Results & Report Cards, Attendance, Bookstore, and Bursary Oversight—under your school's custom domain.
+2. **Mode B — Custom Official Website & CMS Alongside an Existing Portal:** Already running an older school portal or third-party LMS? Deploy the **Cybytez Official School Website, Online Admissions & Content Publishing CMS** as your flagship digital front door, integrated seamlessly alongside your existing portal with zero operational disruption.
 
-1. **Historical academic context.** Every result read is keyed by Session + Term + Class + Category + Subject (+ Student). Viewing 2019/2020 results never depends on, or changes, the school's active term. → [Academic model](docs/architecture.md#academic-model)
-2. **One calculation path.** Totals, cumulative scores, class averages and positions come from one calculation service. Explorer views, PDFs, CSV, ZIP and report cards etc are renderers over the same read models, so they cannot disagree. → [Results system](docs/results-system.md)
-3. **Scoped authorization.** A class teacher can view and export every subject in the class they lead but cannot edit any of them; a subject teacher manages only assigned subjects. Authority is per session, not "is a teacher". → [Authorization](docs/authorization-and-rbac.md)
-4. **A single export boundary.** Nine export types go through one route and one dispatcher: normalize → validate → authorize → read model → render → audit. → [Export architecture](docs/export-architecture.md)
-5. **Integrity by design.** Append-only payment and audit records enforced by database triggers, maker-checker separation of duties, CSRF on state changes, output escaping, CSV formula-injection defence, private no-store documents. → [Security and data integrity](docs/security-and-data-integrity.md)
-6. **Careful production delivery.** CI validation, then a controlled deploy that classifies each release, takes a backup first, applies forward-only migrations, and health-checks afterwards. → [Deployment](docs/deployment.md)
+---
 
-![Result Explorer showing a subject/class result in a historical context (synthetic data)](screenshots/result-explorer.png)
+## Visual Product Tour (2x Retina Captures)
 
-*Representative mock-up with synthetic data. See [Screenshots](#screenshots).*
+### 1. Official School Website, Mobile UX & Online Admissions
 
-## Selected case studies
+#### Flagship Public Homepage (Desktop)
+Custom-branded institutional homepage highlighting academic programmes, values, news & events, admissions pathways, and direct portal entry.
 
-| # | Case study | Read |
-|---|---|---|
-| 1 | Result system architecture: from entry to official report card | [docs/results-system.md](docs/results-system.md) |
-| 2 | Scoped teacher authorization (class teacher vs subject teacher vs administrator) | [docs/authorization-and-rbac.md](docs/authorization-and-rbac.md) |
-| 3 | Unified export engine: consolidating export paths behind one boundary | [docs/export-architecture.md](docs/export-architecture.md) |
-| 4 | Security and data integrity: problem → decision → result | [docs/security-and-data-integrity.md](docs/security-and-data-integrity.md) |
-| 5 | Production engineering: deployment, backups, operational constraints | [docs/deployment.md](docs/deployment.md) |
+![Public School Website Homepage](screenshots/01-public-homepage.png)
 
-Supporting material: [Engineering decisions](docs/engineering-decisions.md) · [Project evolution](docs/project-evolution.md) · [Testing and QA](docs/testing-and-qa.md) · [Evidence](evidence/)
+#### Mobile-First Public Experience & Multi-Step Online Admissions
+Over 80% of prospective parents visit from mobile phones. Families can explore programmes cleanly on `390px` screens and submit structured multi-step admissions applications online—with portal accounts provisioned only after maker-checker staff approval.
 
-## Security and authorization
+| Responsive `390px` Mobile Website | Multi-Step Online Admission Application |
+| :---: | :---: |
+| <img src="screenshots/03-public-mobile-homepage.png" alt="Responsive Mobile School Website" width="320"> | <img src="screenshots/02-public-admissions.png" alt="Online Admission Application Portal"> |
 
-Authorization combines a many-to-many role model with academic authority derived from assignments, evaluated against an explicit historical scope.
+#### Built-In Website Content Publishing CMS
+Non-technical communication officers publish news articles, school calendar events, admissions page updates, and review incoming public enquiries directly inside the portal.
 
-![Authorization flow from user to roles to academic authority to historical scope to resource](diagrams/authorization-flow.svg)
+![Built-In Website Content Publishing CMS](screenshots/17-website-cms-and-enquiries.png)
 
-Also covered: CSRF, escaping, IDOR-resistant identifiers, generic login failures, email one-time codes for the technical account, audit redaction rules, separation of duties, and a protected-administrator model. See [security and data integrity](docs/security-and-data-integrity.md) and the [security review notes](evidence/security-review.md).
+---
 
-## Testing and quality
+### 2. Computer-Based Testing (CBT) & Live Exam Hall
 
-The project uses a custom PHP test harness rather than a framework. On 28 Sep 2026 the static suite was run against the current private `main` and finished with **208 passed, 0 failed, 27 skipped** (the skips are disposable-MySQL rehearsal checks that need a database and were not run in that environment). All 436 PHP files lint cleanly. Many checks are source-contract tests rather than end-to-end tests; that limitation is stated openly in [Testing and QA](docs/testing-and-qa.md) and [evidence/testing.md](evidence/testing.md).
+#### CBT Assessment Studio & Live Exam-Hall Invigilation
+Compose Homework, Continuous Assessments, and Terminal Examinations with formal approval gates. During an active sitting, invigilators monitor connected candidates live and can **Pause Assessment**, **Stop New Entries**, grant a **+5m Global Extension**, or enforce an **Exam-Hall IP Lock** in one click.
 
-## Deployment
+![CBT Assessment Studio and Live Invigilation](screenshots/04-cbt-assessment-studio.png)
 
-![Conceptual deployment topology: CI, controlled deploy on one VM, timers and backups](diagrams/deployment-topology.svg)
+#### Topic-Grouped Question Banks & Randomized Question Pools
+Organize 900+ reusable questions per subject by topic across Multiple Choice, True/False, Fill-in-the-Gap, and Essay formats. Pooled assessments draw a fresh random subset per candidate so adjacent students never receive identical question papers.
 
-A single small cloud VM runs Nginx, PHP-FPM and MySQL. GitHub Actions validates each change; a root-owned controlled-deploy orchestrator classifies the release as a standard application release or a controlled migration release. See [docs/deployment.md](docs/deployment.md). Infrastructure identifiers are intentionally omitted.
+![Topic-Grouped CBT Question Bank](screenshots/05-cbt-question-bank.png)
 
-## Project evolution
+#### Distraction-Free Student CBT Interface (Timer, Sections & Autosave)
+Students sign in rapidly in the exam hall using their Admission Number and Surname. Answers autosave immediately with clear status indicators (`✓ Saved`), section progress tabs, a 20-question visual navigator palette, countdown timer enforcement, focus-lock tab monitoring, and single-device session protection.
 
-Foundation and academic structure (Aug 2026) → identity, RBAC and portal separation → finance → the **Omega** programme (identity, separation of duties, technical isolation, governance) → **Orbit** result system (phases A–J) → **Post-Orbit** Result Explorer, Student Result PDF, unified export engine, report-card integration, compatibility cleanup and regression QA. Timeline with evidence: [docs/project-evolution.md](docs/project-evolution.md) and [evidence/milestones.md](evidence/milestones.md).
+![Live Student CBT Exam Interface](screenshots/06-cbt-exam-interface.png)
 
-## Status vocabulary
+#### Instant Auto-Grading & Controlled Academic Sheet Integration
+Objective items grade automatically upon submission. Administrators oversee score release policies, export Excel/PDF broadsheets, manage essay marking queues, and map verified CBT scores directly into CA or Exam result columns without manual re-entry.
 
-| Label | Meaning |
-|---|---|
-| Implemented | Present in the private codebase |
-| Implemented and tested | Also covered by repository tests |
-| Implemented and deployed | Repository status records say it was released to production |
-| Planned | Designed, not built |
-| Historical / retired | Built earlier, later replaced |
+![Auto-Graded CBT Results and Marking Oversight](screenshots/07-cbt-auto-graded-result.png)
 
-Per-area status is listed in [docs/architecture.md](docs/architecture.md#module-status). Production usage numbers, uptime and performance figures are deliberately not claimed: the repository does not contain evidence for them.
+---
 
-## Screenshots
+### 3. Result Computation, Report Cards & Academic Analytics
 
-Screenshots in [`screenshots/`](screenshots/) are **representative mock-ups built with synthetic users, students, scores and amounts**. They mirror the real interface's structure and terminology but are not captures of production. No real school record appears anywhere in this repository.
+#### Automated Multi-Component Score Sheet
+Teachers record CA and Exam components with background autosave while a unified server-side calculation engine derives totals, junior/senior grade bands, positions, class averages, and remarks—locking published records against silent post-release edits.
 
-| | |
-|---|---|
-| [Dashboard](screenshots/dashboard.png) | [Result Explorer](screenshots/result-explorer.png) |
-| [Student Result](screenshots/student-result.png) | [Class consolidated result](screenshots/class-result.png) |
-| [Report card](screenshots/report-card.png) | [Academic setup](screenshots/academic-setup.png) |
-| [Finance](screenshots/finance.png) | |
+![Subject Score Sheet and Automated Grade Calculation](screenshots/09-subject-score-sheet.png)
 
-## Technology stack
+#### Whole-School Result Approval & Publishing Queue
+Principals and Academic Administrators oversee every class and subject across draft, submitted, approved, held, and published states—with return-with-reason quality control and historical session/term lookup.
 
-Only technologies confirmed in the private repository are listed.
+![Whole-School Result Approval and Publishing Queue](screenshots/08-results-approval-pipeline.png)
 
-| Area | Technology |
-|---|---|
-| Backend | Native PHP 8.1+ (no framework), server-rendered HTML, CSS, framework-free JavaScript |
-| Database | MySQL 8 via PDO, ordered forward-only SQL migrations |
-| Web server | Nginx, PHP-FPM (multiple pools), Certbot/Let's Encrypt |
-| PDF and files | Dompdf 3, GD (PNG/WebP logos), OpenSpout (spreadsheet output), ZipArchive |
-| Auth | Session-based auth, password hashing, database-backed RBAC, CSRF tokens, email one-time codes (technical account) |
-| Email | External transactional email provider, driven by a database outbox and worker |
-| Testing | Custom PHP harness (static contract checks, MySQL integration and rehearsal checks) |
-| Delivery | Git, GitHub Actions, shell deploy tooling, systemd timers |
-| Backups | `mysqldump` sets with manifests and SHA-256 hashes, local retention, off-server copy |
+#### Branded Institutional Report Cards & Bulk Class ZIP Exports
+Publishing captures an immutable historical snapshot of every student's report card—preserving exact grades, conduct ratings, and remarks permanently. Schools can preview individual PDFs or generate asynchronous full-class ZIP archives, while parents download released report cards from their portal.
 
-## Privacy and source availability
+![Generated Institutional Student Report Card](screenshots/10-result-report-card.png)
 
-Nothing here is a copy of the production system. It contains no source, schema, migrations, credentials, hostnames, addresses, or real people's data. The institution is not named. See [evidence/security-review.md](evidence/security-review.md) for the pre-publication checks.
+#### Executive Academic Performance Analytics
+Leadership can filter any session, term, class, or department to inspect pass rates, grade-tier distributions (*Distinction* through *Critical*), subject-average benchmarks, and cross-subject student performance matrices.
 
-Content in this repository is © its author, all rights reserved.
+![Academic Performance Analytics Dashboard](screenshots/11-performance-analytics.png)
+
+---
+
+### 4. Subject-Teacher Assignment & Institutional Directories
+
+#### Department-Scoped Subject Offerings & Teacher Mapping
+Assign and rotate subject teachers across General, Science, Art, and Commercial departments (with optional subclass scoping such as JSS 2A / JSS 2B). Teacher portals, CBT banks, and result sheets automatically enforce these exact assignments.
+
+![Subject-Teacher Assignment Workspace](screenshots/12-subject-teacher-assignment.png)
+
+#### Unified Staff, Student & Guardian Census Directory
+Searchable community directory with personnel census counters, functional role filters, Class Teacher leadership badges, portal security verification, and formula-safe streaming Excel (`.xlsx`) exports.
+
+![Staff Community Directory](screenshots/13-staff-community-directory.png)
+
+---
+
+### 5. Proprietor Executive Oversight, Bursar Ledgers & Security Governance
+
+#### Proprietor Executive Decision Briefing (Desktop & Mobile)
+School owners get a concise daily action briefing: pending cash remittance batches awaiting maker-checker confirmation, fee structure drafts awaiting sign-off, collection progress, bookstore sales, view-only payroll totals, and high-impact audit trails—accessible on desktop or mobile.
+
+| Proprietor Desktop Briefing | Proprietor `390px` Mobile Portal |
+| :---: | :---: |
+| <img src="screenshots/14-proprietor-dashboard.png" alt="Proprietor Executive Dashboard"> | <img src="screenshots/15-proprietor-mobile-portal.png" alt="Proprietor Mobile Dashboard" width="320"> |
+
+#### Bursar Student Fee Ledgers, Payments & Result-Hold Controls
+Bursars manage approved fee structures, record payments across Cash/Transfer/POS channels with deterministic oldest-first arrears allocation, track live class outstanding balances, and toggle targeted student Result Holds—backed by database-immutable payment ledgers and audited reversals.
+
+![Bursar Student Fee Ledgers and Payment Controls](screenshots/16-bursar-fees-and-ledgers.png)
+
+#### Super Admin Append-Only Security & Financial Audit Log
+Every authentication event, permission change, result publication, and financial mutation is recorded in a tamper-evident, append-only institutional audit trail across Staff and Portal domains.
+
+![Super Admin Append-Only Security Audit Log](screenshots/18-security-audit-governance.png)
+
+---
+
+## High-Level Architecture & Security Highlights
+
+![Conceptual Multi-Surface Architecture](diagrams/system-architecture.svg)
+
+- **Multi-Surface Runtime Isolation:** Public/Family portals, Staff administration, Exam-Hall CBT delivery, and Technical operations run across isolated surfaces with distinct session boundaries and least-privilege data scoping—ensuring student exam sessions never hold staff database credentials.
+- **Scoped Authorization (RBAC + Academic Authority):** Access combines role permissions with active session/class/department/subject assignments. See [`docs/architecture-and-security.md`](docs/architecture-and-security.md).
+- **Financial & Historical Immutability:** Payment records and audit logs are protected by append-only database invariants; corrections occur exclusively via audited maker-checker workflows. Published report cards are stored as frozen snapshots so future curriculum updates never alter historical transcripts.
+- **Network-Resilient Performance:** Lightweight server-rendered pages and offline-capable CBT answer queueing keep school operations smooth even over unstable 3G/4G or exam-hall LAN connections.
+- **Extended Operational Modules:** Also includes Daily Attendance & Watchlists, Clash-Checked Timetables, Homework & Submissions, Bookstore Inventory & POS, Staff Payroll, and dedicated Student & Parent Portals. See [`docs/module-guide.md`](docs/module-guide.md).
+
+---
+
+## Implementation Packages & 4-Week Onboarding
+
+| Package | Scope | Ideal For |
+| --- | --- | --- |
+| **1. Official Website & Admissions CMS** | Custom-branded responsive school website, Online Admissions intake, Staff News/Events/Enquiries CMS, Domain & SSL setup, and link integration with any existing portal. | Schools upgrading their public brand and admissions funnel independently or alongside a current portal. |
+| **2. Academic, CBT & Results Suite** | Everything in Package 1 + Academic Setup, Subject-Teacher Mapping, Staff/Student/Parent Portals, CBT & Exam Hall, Automated Results, Branded Report Card PDFs/ZIPs, Attendance, Homework & Analytics. | Schools eliminating paper exam costs and manual end-of-term grading delays. |
+| **3. Full Institutional & Bursary Suite** | Everything in Package 2 + Proprietor Executive Briefing, Bursar Fee Structures & Student Ledgers, Immutable Receipts, Result Holds, Remittance Sign-Offs, Staff Payroll, Bookstore POS & Full Audit Trail. | Schools seeking complete academic, operational, and financial accountability in one platform. |
+
+**Typical 4-Week Rollout:**
+- **Week 1 — Discovery & Branding:** School crest, palette, domain/SSL, class/department hierarchy, and grading scale setup.
+- **Week 2 — Website Launch & Data Onboarding:** Public pages & online admissions live; bulk CSV onboarding of students, staff, and subjects.
+- **Week 3 — CBT, Report Card & Bursary UAT:** Branded report-card preview, fee structures, CBT exam rehearsal, and leadership review.
+- **Week 4 — Role-Based Training & Go-Live:** Hands-on workshops for Admins, Teachers, Exam Officers, and Bursar, followed by parent rollout.
+
+---
+
+## Further Documentation
+
+- [**Complete Module & Capability Guide**](docs/module-guide.md) — Functional overview across all 10 institutional domains.
+- [**Architecture, Security & Data Integrity**](docs/architecture-and-security.md) — Conceptual multi-surface isolation, authorization flow, and operational resilience.
+
+---
+
+## Privacy & Intellectual Property Notice
+
+This repository contains **public product documentation, conceptual SVG diagrams, and sanitized showcase screenshots only**. It contains **no** application source code, database schemas, `.env` configurations, credentials, or private personal contact records.
+
+- **Solution Provider:** Cybytez Digital Solutions ([cybytez.app](https://cybytez.app))
+- **Portfolio & Enquiries:** [portfolio.cybytez.app](https://portfolio.cybytez.app)
+
+© Cybytez. All rights reserved.
