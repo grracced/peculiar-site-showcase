@@ -1,4 +1,10 @@
+<p align="left">
+  <img src="brand/cybytez-logo.png" alt="Cybytez: Integrity in Every Byte" width="140">
+</p>
+
 # Cybytez Website & Management Suite
+
+> **Cybytez** • *Integrity in Every Byte*
 
 **Official Websites, Computer-Based Testing (CBT), Result & Report-Card Automation, Financial Oversight, Business/Media Platforms & Portfolios**
 
